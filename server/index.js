@@ -15,7 +15,7 @@ import dns from 'node:dns/promises'
 dns.setServers(['1.1.1.1', '8.8.8.8'])
 
 const app = express()
-const port = 3000
+const port = process.env.PORT
 
 mongoose
   .connect(process.env.MONGO_URI)

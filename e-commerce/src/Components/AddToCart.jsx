@@ -95,7 +95,7 @@ const AddToCart = () => {
                                             <img 
                                                 height={150} 
                                                 width={150} 
-                                                src={`${import.meta.env.REACT_APP_BACKEND_URL}/upload/${item.productImage}`} 
+                                                src={`${import.meta.env.VITE_REACT_APP_BACKEND_URL}/upload/${item.productImage}`} 
                                                 className="img-fluid rounded me-3" 
                                                 alt={item.productName}
                                             />

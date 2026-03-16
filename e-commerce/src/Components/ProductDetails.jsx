@@ -38,7 +38,7 @@ const ProductDetails = () => {
         <Toaster />
         <div className="row">
             <div className="col-6">
-                <img height={500} width={500} src={`${import.meta.env.REACT_APP_BACKEND_URL}/upload/${productDetails.productImage}`} />
+                <img height={500} width={500} src={`${import.meta.env.VITE_REACT_APP_BACKEND_URL}/upload/${productDetails.productImage}`} />
             </div>
             <div className="col-6">
                 <div>Name: {productDetails.productName}</div>

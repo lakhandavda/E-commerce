@@ -96,7 +96,7 @@ function ManageProduct() {
               <label htmlFor="exampleFormControlInput1" className="form-label">Product Image</label>
               <input type="file" className="form-control" id="exampleFormControlInput1" placeholder="" onChange={(e) => setProductImage(e.target.files[0])} />
               {
-                preview && <img src={`${import.meta.env.REACT_APP_BACKEND_URL}/upload/${preview}`} alt="" width={100} />
+                preview && <img src={`${import.meta.env.VITE_REACT_APP_BACKEND_URL}/upload/${preview}`} alt="" width={100} />
               }
             </div>
 
@@ -122,7 +122,7 @@ function ManageProduct() {
               productList?.map((item) => (
                 <tr key={item._id}>
                   <th scope="row">
-                    <img src={`${import.meta.env.REACT_APP_BACKEND_URL}/upload/${item.productImage}`} alt="" width={100}/>
+                    <img src={`${import.meta.env.VITE_REACT_APP_BACKEND_URL}/upload/${item.productImage}`} alt="" width={100}/>
                   </th>
                   <td>{item.productName}</td>
                   <td>{item.productDescription}</td>

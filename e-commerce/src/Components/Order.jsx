@@ -86,7 +86,7 @@ function Order() {
                     {order.items.map(item => (
                       <div key={item.productId} className="d-flex align-items-center mb-2">
                         <img 
-                          src={`${import.meta.env.REACT_APP_BACKEND_URL}/upload/${item.productImage}`} 
+                          src={`${import.meta.env.VITE_REACT_APP_BACKEND_URL}/upload/${item.productImage}`} 
                           alt={item.productName} 
                           style={{ width: '100px', height: '100px', objectFit: 'cover' }} 
                           className="me-3"

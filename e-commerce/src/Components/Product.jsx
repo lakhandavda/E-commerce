@@ -45,7 +45,7 @@ const Product = () => {
           {
             productList?.map((item) => (
               <div className='col-4' key={item._id}>
-                <Card handleProductDetail={() => handleProductDetail(item._id)} handleAddToCart={() => {handleAddToCart(item)}} name={item.productName} img={`${import.meta.env.REACT_APP_BACKEND_URL}/upload/${item.productImage}`} description={item.productDescription} price={item.productPrice} />
+                <Card handleProductDetail={() => handleProductDetail(item._id)} handleAddToCart={() => {handleAddToCart(item)}} name={item.productName} img={`${import.meta.env.VITE_REACT_APP_BACKEND_URL}/upload/${item.productImage}`} description={item.productDescription} price={item.productPrice} />
               </div>
             ))
           }
