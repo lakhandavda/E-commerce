@@ -1,4 +1,4 @@
-import axios from 'axios'
+import axios from '../utils/axiosInstance'
 import React, { useState } from 'react'
 // import { ToastContainer, toast } from 'react-toastify';
 import toast, { Toaster } from 'react-hot-toast';
@@ -14,7 +14,7 @@ function Register() {
     console.log(fullName, email, phone, password)
 
     try {
-      const {data} = await axios.post('http://localhost:3000/register',{ fullName, email, phone, password});
+      const {data} = await axios.post('/register',{ fullName, email, phone, password});
       toast(data.message)
       setFullName('')
       setEmail('')

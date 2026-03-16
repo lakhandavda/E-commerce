@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import toast, { Toaster } from 'react-hot-toast'
-import axios from 'axios'
+import axios from '../utils/axiosInstance'
 import { useNavigate } from 'react-router-dom'
 
 const Login = () => {
@@ -11,7 +11,7 @@ const Login = () => {
   const handleLogin = async e => {
     try {
       e.preventDefault()
-      const { data } = await axios.post('http://localhost:3000/login', {email,password})
+      const { data } = await axios.post('/login', {email,password})
       toast(data.message)
 
       // localStorage.setItem("user", JSON.stringify({userId: data.user._id, userEmail: data.user.email, token: data.token}))
