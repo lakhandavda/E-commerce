@@ -10,4 +10,4 @@ const productSchema = new mongoose.Schema({
     vendorId: { type: mongoose.Schema.Types.ObjectId, ref: 'User' }
 })
 
-export default mongoose.model('Product', productSchema)
+export default mongoose.model('Product', productSchema)

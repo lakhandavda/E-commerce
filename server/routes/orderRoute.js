@@ -28,7 +28,7 @@ router.post('/create-order', async (req, res) => {
 });
 
 router.post('/verify-payment',verifyToken, async (req, res) => {
-    const { razorpay_payment_id, razorpay_order_id, razorpay_signature } = req.body;
+    const { razorpay_payment_id, razorpay_order_id, razorpay_signature, deliveryAddress } = req.body;
     try {
         const sign = razorpay_order_id + "|" + razorpay_payment_id;
         const expectedSignature = crypto.createHmac('sha256', process.env.RAZORPAY_KEY_SECRET)
@@ -53,16 +53,18 @@ router.post('/verify-payment',verifyToken, async (req, res) => {
                 quantity: item.quantity
             })),
             totalAmount: cart.totalAmount,
+            deliveryAddress: deliveryAddress || {},
             paymentId: razorpay_payment_id,
             orderId: razorpay_order_id,
             signature: razorpay_signature,
-            paymentStatus: "Paid"
+            paymentStatus: "Paid",
+            statusHistory: [{ status: 'Processing' }]
         })
 
         await newOrder.save();
 
         for(let item of cart.items){
-            await Product.findOneAndUpdate(
+            await Product.findByIdAndUpdate(
                 item.productId,
                 {
                     $inc : { stock: -item.quantity}
@@ -82,13 +84,12 @@ router.post('/verify-payment',verifyToken, async (req, res) => {
 router.get('/list', verifyToken, async(req, res)=> {
     try {
         const orders = await Order.find({userId: req.user._id}).populate('userId', 'fullName email')
-
         res.status(200).json(orders)
     } catch (error) {
         res.status(500).json({message:"Server Error"})
     }
-
 })
+
 router.get('/admin/list', verifyToken, isAdmin, async(req, res)=> {
     try {
         const orders = await Order.find().populate('userId', 'fullName email')
@@ -110,9 +111,6 @@ router.get('/vendor/list', verifyToken, isAdminOrVendor, async (req, res) => {
             'items.productId': { $in: productIds }
         }).populate('userId', 'fullName email');
 
-        // Filter items in each order to show only vendor's items? 
-        // Or show the whole order but highlight? The doc isn't specific.
-        // I'll show the whole order where they have at least one item.
         res.status(200).json(orders);
     } catch (error) {
         res.status(500).json({ message: "Server Error" });

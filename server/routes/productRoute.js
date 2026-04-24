@@ -111,8 +111,6 @@ router.get('/search', async (req, res) => {
     }
 })
 
-
-
 router.delete('/delete/:id', verifyToken, isAdminOrVendor, async (req, res) => {
     try {
         const {id} = req.params

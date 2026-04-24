@@ -25,8 +25,6 @@ router.post('/add', verifyToken, async (req, res) => {
             cart.items[itemIndex].quantity += 1
         }
         else{
-
-
             cart.items.push({
                 productId,
                 productImage: product.productImage,
@@ -69,14 +67,13 @@ router.put('/update/:productId', verifyToken, async (req, res) => {
         const cart = await AddToCart.findOne({ userId: req.user._id })
         if (!cart) return res.status(404).json({ message: 'Cart not found' })
 
-        const item = cart.items.find(item => item.productId.toString() === productId)
-        if (!item) return res.status(404).json({ message: 'Item not found in cart' })
+        const itemIndex = cart.items.findIndex(item => item.productId.toString() === productId)
+        if (itemIndex === -1) return res.status(404).json({ message: 'Item not found in cart' })
 
         if (quantity <= 0) {
-            // Remove the item entirely
-            cart.items = cart.items.filter(item => item.productId.toString() !== productId)
+            cart.items.splice(itemIndex, 1)
         } else {
-            item.quantity = quantity
+            cart.items[itemIndex].quantity = quantity
         }
 
         cart.totalAmount = cart.items.reduce((acc, item) => acc + item.productPrice * item.quantity, 0)
